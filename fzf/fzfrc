@@ -1,6 +1,7 @@
-# fzf 公共选项，macOS (zsh) 与 Windows (PowerShell) 共用。
-# 两边的 shell 配置都通过环境变量 FZF_DEFAULT_OPTS_FILE 指向本文件，
-# 所以这里只放与平台无关的外观选项；平台相关的 (如复制到剪贴板) 写在各自的配置里。
+# Shared fzf options for macOS (zsh) and Windows (PowerShell).
+# Both shell configs point FZF_DEFAULT_OPTS_FILE at this file, so keep only
+# platform-neutral options here; platform-specific ones (e.g. clipboard) live
+# in each shell's config.
 --height=40%
 --layout=reverse
 --border

@@ -117,12 +117,13 @@ if (Get-Command starship -ErrorAction SilentlyContinue) {
 }
 
 # ------------------------------------------------------------
-# fzf 模糊搜尋 (scoop install fzf fd; Install-Module PSFzf -Scope CurrentUser)
+# fzf fuzzy search (scoop install fzf fd; Install-Module PSFzf -Scope CurrentUser)
 # ------------------------------------------------------------
-# fzf 官方的 shell 整合只支援 bash / zsh / fish，PowerShell 這邊的 Ctrl+R / Ctrl+T
-# 由 PSFzf 模組提供；Alt+C 自己寫，好用 fd 列目錄。快捷鍵與 ../zsh/.zshrc 一致。
+# fzf's own shell integration only covers bash / zsh / fish. Here Ctrl+R / Ctrl+T
+# come from the PSFzf module, and Alt+C is a custom handler so it can list with fd.
+# Same keys as ../zsh/.zshrc.
 if (Get-Command fzf -ErrorAction SilentlyContinue) {
-    # 外觀選項與 macOS 共用，見 ../fzf/fzfrc
+    # Appearance options shared with macOS, see ../fzf/fzfrc
     $env:FZF_DEFAULT_OPTS_FILE = "$HOME\repos\dotfiles\fzf\fzfrc"
 
     if (Get-Command fd -ErrorAction SilentlyContinue) {
@@ -131,11 +132,11 @@ if (Get-Command fzf -ErrorAction SilentlyContinue) {
 
     if (Get-Module -ListAvailable PSFzf) {
         Import-Module PSFzf
-        # Ctrl+T: 選檔案插入游標處；Ctrl+R: 搜尋歷史
+        # Ctrl+T: insert a file path at the cursor; Ctrl+R: search history
         Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'
     }
 
-    # Alt+C: 選目錄並進入
+    # Alt+C: pick a directory and cd into it
     Set-PSReadLineKeyHandler -Key Alt+c -BriefDescription FzfCd -ScriptBlock {
         $dir = if (Get-Command fd -ErrorAction SilentlyContinue) {
             fd --type d --hidden --exclude .git | fzf
