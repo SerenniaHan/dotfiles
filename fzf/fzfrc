@@ -1,0 +1,7 @@
+# Shared fzf options for macOS (zsh) and Windows (PowerShell).
+# Both shell configs point FZF_DEFAULT_OPTS_FILE at this file, so keep only
+# platform-neutral options here; platform-specific ones (e.g. clipboard) live
+# in each shell's config.
+--height=40%
+--layout=reverse
+--border

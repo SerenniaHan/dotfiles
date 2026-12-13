@@ -115,3 +115,35 @@ if (Test-Path $localProfile) { . $localProfile }
 if (Get-Command starship -ErrorAction SilentlyContinue) {
     Invoke-Expression (&starship init powershell)
 }
+
+# ------------------------------------------------------------
+# fzf fuzzy search (scoop install fzf fd; Install-Module PSFzf -Scope CurrentUser)
+# ------------------------------------------------------------
+# fzf's own shell integration only covers bash / zsh / fish. Here Ctrl+R / Ctrl+T
+# come from the PSFzf module, and Alt+C is a custom handler so it can list with fd.
+# Same keys as ../zsh/.zshrc.
+if (Get-Command fzf -ErrorAction SilentlyContinue) {
+    # Appearance options shared with macOS, see ../fzf/fzfrc
+    $env:FZF_DEFAULT_OPTS_FILE = "$HOME\repos\dotfiles\fzf\fzfrc"
+
+    if (Get-Command fd -ErrorAction SilentlyContinue) {
+        $env:FZF_DEFAULT_COMMAND = 'fd --type f --hidden --exclude .git'
+    }
+
+    if (Get-Module -ListAvailable PSFzf) {
+        Import-Module PSFzf
+        # Ctrl+T: insert a file path at the cursor; Ctrl+R: search history
+        Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'
+    }
+
+    # Alt+C: pick a directory and cd into it
+    Set-PSReadLineKeyHandler -Key Alt+c -BriefDescription FzfCd -ScriptBlock {
+        $dir = if (Get-Command fd -ErrorAction SilentlyContinue) {
+            fd --type d --hidden --exclude .git | fzf
+        } else {
+            Get-ChildItem -Directory -Recurse -Name -ErrorAction SilentlyContinue | fzf
+        }
+        if ($dir) { Set-Location $dir }
+        [Microsoft.PowerShell.PSConsoleReadLine]::InvokePrompt()
+    }
+}

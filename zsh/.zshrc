@@ -56,7 +56,8 @@ zle -N zle-line-init
 bindkey -M viins '^?' backward-delete-char # 退格可删除进入 insert 前的字符
 bindkey -M viins '^A' beginning-of-line
 bindkey -M viins '^E' end-of-line
-bindkey -M viins '^R' history-incremental-search-backward
+# Conflicts with fzf's Ctrl-R binding (see the fzf section)
+# bindkey -M viins '^R' history-incremental-search-backward
 
 # 上下方向键: 按已输入的前缀搜索历史
 autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
@@ -167,6 +168,29 @@ function gitcleanup() {
 # ------------------------------------------------------------
 if command -v starship >/dev/null 2>&1; then
   eval "$(starship init zsh)"
+fi
+
+# ------------------------------------------------------------
+# fzf fuzzy search
+# ------------------------------------------------------------
+if command -v fzf >/dev/null 2>&1; then
+  # Appearance options shared with Windows, see ../fzf/fzfrc
+  export FZF_DEFAULT_OPTS_FILE="$HOME/repos/dotfiles/fzf/fzfrc"
+
+  # List files/dirs with fd when available: faster than find and respects .gitignore
+  if command -v fd >/dev/null 2>&1; then
+    export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+    export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+  fi
+
+  # Ctrl-R history list: Ctrl-Y copies the selected command (pbcopy is macOS-only)
+  export FZF_CTRL_R_OPTS="
+    --bind 'ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort'
+    --header 'Ctrl-Y: copy | Enter: edit | Tab: multi-select'"
+
+  # Binds Ctrl-R (history) / Ctrl-T (files) / Alt-C (cd) in the emacs, viins and vicmd keymaps
+  source <(fzf --zsh)
 fi
 
 # ------------------------------------------------------------
