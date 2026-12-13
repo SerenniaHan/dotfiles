@@ -187,7 +187,7 @@ if command -v fzf >/dev/null 2>&1; then
   # Ctrl-R history list: Ctrl-Y copies the selected command (pbcopy is macOS-only)
   export FZF_CTRL_R_OPTS="
     --bind 'ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort'
-    --header 'Ctrl-Y: 复制 | Enter: 填入命令行 | Tab: 多选'"
+    --header 'Ctrl-Y: copy | Enter: edit | Tab: multi-select'"
 
   # Binds Ctrl-R (history) / Ctrl-T (files) / Alt-C (cd) in the emacs, viins and vicmd keymaps
   source <(fzf --zsh)
