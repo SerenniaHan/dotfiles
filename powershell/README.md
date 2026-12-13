@@ -19,6 +19,7 @@ Sections, loaded in this order:
 4. Functions
 5. `profile.local.ps1` (if it exists)
 6. starship
+7. fzf
 
 ## Which PowerShell
 
@@ -42,6 +43,7 @@ profile directory:
 | Completion menu | `Tab`, via `MenuComplete` |
 | Suggestions from history | `Set-PSReadLineOption -PredictionSource History`, **only active on PSReadLine 2.2+** (see below) |
 | Prompt | starship, same `starship.toml` as macOS |
+| Fuzzy search | `Ctrl+R` history and `Ctrl+T` files via [PSFzf](https://github.com/kelleyma49/PSFzf), `Alt+C` cd via a PSReadLine handler; same keys and same [../fzf/fzfrc](../fzf/fzfrc) as zsh. Needs `scoop install fzf fd` and `Install-Module PSFzf -Scope CurrentUser`. `Ctrl+Y` copy in the history list is zsh-only |
 
 ### Suggestions from history
 

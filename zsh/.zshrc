@@ -56,7 +56,8 @@ zle -N zle-line-init
 bindkey -M viins '^?' backward-delete-char # 退格可删除进入 insert 前的字符
 bindkey -M viins '^A' beginning-of-line
 bindkey -M viins '^E' end-of-line
-bindkey -M viins '^R' history-incremental-search-backward
+# 这个和fzf的快捷键冲突
+# bindkey -M viins '^R' history-incremental-search-backward
 
 # 上下方向键: 按已输入的前缀搜索历史
 autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
@@ -167,6 +168,29 @@ function gitcleanup() {
 # ------------------------------------------------------------
 if command -v starship >/dev/null 2>&1; then
   eval "$(starship init zsh)"
+fi
+
+# ------------------------------------------------------------
+# fzf 模糊搜索
+# ------------------------------------------------------------
+if command -v fzf >/dev/null 2>&1; then
+  # 外观选项与 Windows 共用，见 ../fzf/fzfrc
+  export FZF_DEFAULT_OPTS_FILE="$HOME/repos/dotfiles/fzf/fzfrc"
+
+  # 有 fd 就用 fd 列文件/目录: 比 find 快，并且会遵守 .gitignore
+  if command -v fd >/dev/null 2>&1; then
+    export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+    export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+  fi
+
+  # Ctrl-R 历史面板: Ctrl-Y 复制选中的命令 (pbcopy 为 macOS 专用)
+  export FZF_CTRL_R_OPTS="
+    --bind 'ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort'
+    --header 'Ctrl-Y: 复制 | Enter: 填入命令行 | Tab: 多选'"
+
+  # 绑定 Ctrl-R (历史) / Ctrl-T (文件) / Alt-C (目录)，emacs、viins、vicmd 三种 keymap 都会绑
+  source <(fzf --zsh)
 fi
 
 # ------------------------------------------------------------

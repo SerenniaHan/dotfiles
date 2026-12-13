@@ -9,6 +9,7 @@ directory and is linked into place with a symlink.
 | --- | --- | --- |
 | [zsh/](zsh/) | Zsh, no framework (plugins from Homebrew) | macOS |
 | [powershell/](powershell/) | PowerShell profile, mirrors the zsh aliases | Windows |
+| [fzf/](fzf/) | [fzf](https://github.com/junegunn/fzf) options shared by zsh and PowerShell | macOS, Windows |
 | [starship/](starship/) | [starship](https://starship.rs/) prompt, shared by all shells | macOS, Windows |
 | [nvim/](nvim/) | Neovim, plugins managed by lazy.nvim | macOS, Windows |
 | [lazygit/](lazygit/) | Lazygit with Catppuccin Macchiato theme | macOS, Windows |
@@ -34,17 +35,19 @@ git clone https://github.com/SerenniaHan/dotfiles.git ~/repos/dotfiles
   (FiraCode on macOS, JetBrainsMono on Windows)
 - [starship](https://starship.rs/), [Neovim](https://neovim.io/) >= 0.9,
   [Lazygit](https://github.com/jesseduffield/lazygit),
-  [ripgrep](https://github.com/BurntSushi/ripgrep)
+  [ripgrep](https://github.com/BurntSushi/ripgrep),
+  [fzf](https://github.com/junegunn/fzf), [fd](https://github.com/sharkdp/fd)
 
 ```bash
 # macOS
-brew install starship neovim lazygit ripgrep
+brew install starship neovim lazygit ripgrep fzf fd
 brew install --cask ghostty font-fira-code-nerd-font
 ```
 
 ```powershell
 # Windows
-scoop install starship pwsh
+scoop install starship pwsh fzf fd
+Install-Module PSFzf -Scope CurrentUser   # Ctrl+R / Ctrl+T for PowerShell
 scoop bucket add nerd-fonts; scoop install JetBrainsMono-NF
 winget install Neovim.Neovim JesseDuffield.lazygit BurntSushi.ripgrep.MSVC
 ```

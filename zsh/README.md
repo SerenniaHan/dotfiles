@@ -20,7 +20,8 @@ zsh/
 5. Functions
 6. `~/.zshrc.local` (if it exists)
 7. starship
-8. Plugins (syntax highlighting must load last)
+8. fzf
+9. Plugins (syntax highlighting must load last)
 
 ## Features
 
@@ -31,6 +32,7 @@ zsh/
 | Vi keybindings | Built-in `bindkey -v`; beam cursor in insert mode, block in normal mode |
 | History prefix search | `↑` / `↓` in insert mode, `k` / `j` in normal mode |
 | Case-insensitive menu completion | Built-in `compinit` |
+| Fuzzy search | [fzf](https://github.com/junegunn/fzf): `Ctrl-R` history (`Ctrl-Y` copies), `Ctrl-T` files, `Alt-C` cd; lists with `fd` when installed. Shared options in [../fzf/fzfrc](../fzf/fzfrc) |
 
 ## Aliases and Functions
 
@@ -51,7 +53,7 @@ zsh/
 ### 1. Install plugins and starship
 
 ```bash
-brew install zsh-autosuggestions zsh-syntax-highlighting starship
+brew install zsh-autosuggestions zsh-syntax-highlighting starship fzf fd
 ```
 
 ### 2. Link `.zshrc`

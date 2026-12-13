@@ -115,3 +115,34 @@ if (Test-Path $localProfile) { . $localProfile }
 if (Get-Command starship -ErrorAction SilentlyContinue) {
     Invoke-Expression (&starship init powershell)
 }
+
+# ------------------------------------------------------------
+# fzf 模糊搜尋 (scoop install fzf fd; Install-Module PSFzf -Scope CurrentUser)
+# ------------------------------------------------------------
+# fzf 官方的 shell 整合只支援 bash / zsh / fish，PowerShell 這邊的 Ctrl+R / Ctrl+T
+# 由 PSFzf 模組提供；Alt+C 自己寫，好用 fd 列目錄。快捷鍵與 ../zsh/.zshrc 一致。
+if (Get-Command fzf -ErrorAction SilentlyContinue) {
+    # 外觀選項與 macOS 共用，見 ../fzf/fzfrc
+    $env:FZF_DEFAULT_OPTS_FILE = "$HOME\repos\dotfiles\fzf\fzfrc"
+
+    if (Get-Command fd -ErrorAction SilentlyContinue) {
+        $env:FZF_DEFAULT_COMMAND = 'fd --type f --hidden --exclude .git'
+    }
+
+    if (Get-Module -ListAvailable PSFzf) {
+        Import-Module PSFzf
+        # Ctrl+T: 選檔案插入游標處；Ctrl+R: 搜尋歷史
+        Set-PsFzfOption -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordReverseHistory 'Ctrl+r'
+    }
+
+    # Alt+C: 選目錄並進入
+    Set-PSReadLineKeyHandler -Key Alt+c -BriefDescription FzfCd -ScriptBlock {
+        $dir = if (Get-Command fd -ErrorAction SilentlyContinue) {
+            fd --type d --hidden --exclude .git | fzf
+        } else {
+            Get-ChildItem -Directory -Recurse -Name -ErrorAction SilentlyContinue | fzf
+        }
+        if ($dir) { Set-Location $dir }
+        [Microsoft.PowerShell.PSConsoleReadLine]::InvokePrompt()
+    }
+}
